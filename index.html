@@ -152,6 +152,18 @@ section{padding:120px 0}
 .reel .meta .tool{margin-top:10px;font-size:12px;font-family:var(--latin);color:var(--ink)}
 
 /* ---------- SNS FEED ---------- */
+.webwork{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.webwork .shot{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.12);box-shadow:0 18px 40px -24px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.webwork .shot img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.webwork .shot:hover{transform:translateY(-8px);box-shadow:0 30px 50px -24px rgba(0,0,0,.5)}
+.webwork .shot:hover img{transform:scale(1.04)}
+.webwork small{font-family:var(--latin);font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--accent)}
+.webwork h3{font-size:22px;font-weight:900;line-height:1.5;margin:4px 0 14px}
+.webwork ul{list-style:none;font-size:14px;color:var(--sub)}
+.webwork li{padding-left:14px;position:relative}
+.webwork li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:2px;background:var(--accent)}
+.webwork .go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px}
+@media(max-width:820px){.webwork{grid-template-columns:1fr}}
 .feed-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 56px;align-items:start;margin-bottom:32px}
 @media (max-width:860px){.feed-info{grid-template-columns:1fr}}
 .feed-info small{font-family:var(--latin);font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--accent)}
@@ -221,6 +233,7 @@ footer{background:var(--ink);color:#777;text-align:center;font-family:var(--lati
       <li><a href="#about">ABOUT</a></li>
       <li><a href="#reels">REELS</a></li>
       <li><a href="#feed">FEED</a></li>
+      <li><a href="#web">WEB</a></li>
       <li><a href="#workstyle">WORK STYLE</a></li>
       <li><a href="#contact">CONTACT</a></li>
     </ul>
@@ -383,11 +396,34 @@ footer{background:var(--ink);color:#777;text-align:center;font-family:var(--lati
   </div>
 </section>
 
+<!-- ====================== WEB ====================== -->
+<section id="web" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="num">04 / WORKS</div><h2>Web</h2></div>
+      <p>サイト制作<br>クリックで実際のページへ</p>
+    </div>
+    <div class="webwork reveal">
+      <a class="shot" href="studio-habiage/" target="_blank" rel="noopener"><img src="studio-habiage/assets/thumb.webp" alt="Studio Habiage サイトのトップ画面" width="1200" height="750" loading="lazy"></a>
+      <div>
+        <small>WEBSITE / AIコンサルティング</small>
+        <h3>Studio Habiage<br>AI導入・業務自動化支援サイト</h3>
+        <ul>
+          <li>見積書・報告書・問い合わせが「AI → 人の確認」を通って片付く流れを、トップでアニメーション表示</li>
+          <li>使用ツールがAIの周りを回る演出、画像やバナーのホバー効果など、動きで伝える構成</li>
+          <li>PC・スマホの両方に対応した1ページ構成</li>
+        </ul>
+        <a class="go" href="studio-habiage/" target="_blank" rel="noopener">サイトを見る <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ====================== WORK STYLE ====================== -->
 <section id="workstyle" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="num">04 / SERVICE</div><h2>Work Style</h2></div>
+      <div><div class="num">05 / SERVICE</div><h2>Work Style</h2></div>
       <p>対応業務・使用ツール・稼働時間</p>
     </div>
     <div class="ws">
