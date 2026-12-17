@@ -73,6 +73,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 
 /* hero */
 .hero{background:#032b6e;color:var(--on);position:relative;overflow:hidden}
+.hero.band{padding-top:clamp(24px,3vw,44px)}
 .hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-380px;border-radius:50%;background:radial-gradient(circle,#0f56b8 0,transparent 62%);animation:float 12s ease-in-out infinite alternate}
 @keyframes float{from{transform:translate(0,0)}to{transform:translate(-60px,50px)}}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
