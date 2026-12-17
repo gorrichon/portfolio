@@ -72,18 +72,21 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 }
 
 /* hero */
-.hero{background:#032b6e;color:var(--on);position:relative;overflow:hidden}
+.hero{background:#021a45;color:var(--on);position:relative;overflow:hidden;--h:205}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(560px circle at var(--mx,72%) var(--my,35%),hsl(var(--h) 95% 60% / .32),hsl(calc(var(--h) + 60) 90% 62% / .14) 40%,transparent 70%);opacity:.35;transition:opacity .6s}
+.hero:hover::after{opacity:1}
+.hero .wrap{z-index:1}
 .hero.band{padding-top:clamp(24px,3vw,44px)}
-.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-380px;border-radius:50%;background:radial-gradient(circle,#0f56b8 0,transparent 62%);animation:float 12s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-380px;border-radius:50%;background:radial-gradient(circle,#0a3a85 0,transparent 62%);animation:float 12s ease-in-out infinite alternate}
 @keyframes float{from{transform:translate(0,0)}to{transform:translate(-60px,50px)}}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero .tag{display:inline-block;font-size:14px;font-weight:700;padding:6px 16px;border-radius:999px;background:#ffffff1f}
-.hero h1{font-size:clamp(32px,6vw,74px);margin-top:20px;line-height:1.12}
-.hero h1 .ln{display:block;overflow:hidden}
+.hero h1{font-size:clamp(32px,6vw,74px);margin-top:20px;line-height:1.12;text-shadow:0 3px 0 #00081a99,0 8px 18px #000000b0}
+.hero h1 .ln{display:block;overflow:hidden;padding:.3em .5em .4em;margin:-.3em -.5em -.4em}
 .hero h1 .ln span{display:inline-block;white-space:nowrap;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .hero h1 .ln:nth-child(2) span{animation-delay:.12s}
 .hero h1 em{font-style:normal;color:#bfe1ff;position:relative}
-.hero h1 .ai{font-family:Outfit,sans-serif;font-weight:800;font-size:1.3em;line-height:.8;display:inline-block;vertical-align:-.062em;letter-spacing:-.01em;background:linear-gradient(100deg,#ffffff 0%,#8cc8ff 45%,#43e0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #43c6ff88)}
+.hero h1 .ai{font-family:Outfit,sans-serif;font-weight:800;font-size:1.3em;line-height:.8;display:inline-block;vertical-align:-.062em;letter-spacing:-.01em;background:linear-gradient(100deg,#ffffff 0%,#8cc8ff 45%,#43e0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #00081a99) drop-shadow(0 8px 16px #000000a0) drop-shadow(0 0 18px #43c6ff88)}
 .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--hot);border-radius:4px;transform-origin:left;animation:under 1s .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes under{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -301,7 +304,7 @@ footer b{font-family:Outfit,sans-serif;color:#fff;font-size:18px}
   <div class="wrap">
     <div>
       <span class="tag">中小企業・個人事業主向け</span>
-      <h1><span class="ln"><span>毎日の仕事に、</span></span><span class="ln"><span><em>使える<span class="ai">AI</span></em>を。</span></span></h1>
+      <h1><span class="ln"><span>毎日の仕事に</span></span><span class="ln"><span><em>使える<span class="ai">AI</span></em>を</span></span></h1>
       <p class="lead">見積書・報告書・問い合わせ対応<br>繰り返しの仕事を、AIで仕組み化する</p>
       <div class="row">
         <a class="btn hot" href="#contact">初回無料で相談する <span class="arw">→</span></a>
@@ -474,7 +477,7 @@ tog.addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.cl
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');tog.setAttribute('aria-expanded',false)}});
 
 /* banner spotlight */
-document.querySelectorAll('.trial,.contact').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.querySelectorAll('.trial,.contact,.hero').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px');if(b.classList.contains('hero'))b.style.setProperty('--h',Math.round(190+(e.clientX-r.left)/r.width*90))}));
 /* scroll progress + sticky CTA */
 const prog=$('#prog'),stk=$('#sticky'),hero=$('.hero'),contact=$('#contact');
 const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;
