@@ -83,6 +83,9 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 .hero .tag{display:inline-block;font-size:14px;font-weight:700;padding:6px 16px;border-radius:999px;background:#ffffff1f}
 .hero h1{font-size:clamp(32px,6vw,74px);margin-top:20px;line-height:1.12;text-shadow:0 3px 0 #00081a99,0 8px 18px #000000b0}
 .hero h1 .ln{display:block;overflow:hidden;padding:.3em .5em .4em;margin:-.3em -.5em -.4em}
+/* tag + line 1 sit lower; line 2 stays put */
+.hero .tag{margin-top:clamp(8px,1.5vw,18.5px)}
+.hero h1 .ln:first-child{margin-bottom:-.65em}
 .hero h1 .ln span{display:inline-block;white-space:nowrap;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .hero h1 .ln:nth-child(2) span{animation-delay:.12s}
 .hero h1 em{font-style:normal;color:#bfe1ff;position:relative}
