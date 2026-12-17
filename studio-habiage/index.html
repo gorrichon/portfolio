@@ -415,7 +415,7 @@ $('#orbit').innerHTML=tools.map((t,i)=>{const a=i*360/tools.length;return `<div 
 const svc=[
  ['svc-ai.webp','生成AIの導入','下書き・要約を任せる','社内資料をもとに回答案を作り、よく使う指示をテンプレートにします。',['ChatGPT','Claude','Dify']],
  ['svc-automation.webp','業務自動化','転記・集計の手間を減らす','フォームの回答を表にまとめて担当者へ通知。人が確認する工程も組み込みます。',['n8n','Make','Google Apps Script']],
- ['svc-training.webp','社内向けAI研修','チームで使い方を学ぶ','実務に近い題材で練習し、指示の出し方、入力情報の扱い、回答の確認方法を学びます。',[]],
+ ['svc-training.webp','社内向けAI研修','チームで使い方を学ぶ','実務に近い題材で練習し、指示の出し方、入力情報の扱い、回答の確認方法を学びます。',['ChatGPT','Claude','Copilot']],
  ['svc-web.webp','Web制作・SEO','見つけてもらうサイトへ','スマホで読みやすいサイトやLPを制作。検索から問い合わせまでの導線を整えます。',['WordPress','SEOライティング']]
 ];
 $('#sgrid').innerHTML=svc.map(s=>`<article class="scard lift"><div class="im"><img src="assets/${s[0]}" alt="" width="800" height="600"></div><div class="tx"><h3>${s[1]}</h3><div class="s">${s[2]}</div><p>${s[3]}</p>${s[4].length?`<div class="tools">${s[4].map(t=>`<span>${t}</span>`).join('')}</div>`:''}</div></article>`).join('');
